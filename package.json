@@ -1,0 +1,15 @@
+{
+  "name": "firtina-kurtarma",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node yap.mjs",
+    "dev": "node yap.mjs --izle",
+    "test": "node --test test/kural.test.mjs"
+  },
+  "dependencies": {
+    "esbuild": "0.28.2",
+    "three": "0.180.0"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Fırtına Kurtarma</title>
+<style>
+:root{--k:#eef3f2;--s:#9db2b8;--t:#ff6a1f;--i:#ffd79a}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#04080b;overflow:hidden;color:var(--k);font-family:Bahnschrift,"DIN Alternate","Roboto Condensed","Segoe UI",sans-serif;-webkit-user-select:none;user-select:none;touch-action:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
+.kat{position:fixed;inset:0;pointer-events:none;transition:opacity .7s}.gizli{opacity:0!important;pointer-events:none!important}.gizli *{pointer-events:none!important}
+#menu{display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,6vw,84px);background:linear-gradient(75deg,rgba(2,6,9,.78),rgba(2,6,9,.12) 58%,transparent)}
+h1{font-weight:700;font-stretch:75%;font-size:clamp(52px,11.5vw,168px);line-height:.84;letter-spacing:-.02em}
+#menu p{max-width:34ch;font-size:clamp(16px,1.5vw,21px);line-height:1.45;color:#c7d5d8;margin:22px 0 28px}
+button{font:inherit;pointer-events:auto;cursor:pointer;border:0;color:#160700;background:var(--t);font-weight:700;font-size:20px;padding:16px 30px;border-radius:3px;align-self:flex-start;transition:background .15s,transform .1s}button:hover{background:#ff8340}button:active{transform:translateY(2px)}button:focus-visible{outline:3px solid var(--i);outline-offset:3px}
+.tus{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:30px;font-size:15px;color:var(--s)}.tus b{color:var(--k);font-weight:600;border:1px solid #ffffff44;border-radius:3px;padding:2px 8px;margin-right:7px}
+#hud .pus{position:absolute;top:18px;left:50%;width:min(440px,54vw);height:34px;transform:translateX(-50%);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.pus i{position:absolute;top:0;font-style:normal;font-size:14px;transform:translateX(-50%);color:var(--s);white-space:nowrap}.pus i.f{color:var(--i);font-weight:700}.pus i.k{color:var(--t);font-weight:700}.pus:after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:9px;background:var(--k)}
+#hrt{position:absolute;left:22px;bottom:22px;display:flex;align-items:flex-end;gap:12px}#hrt.b{left:50%;bottom:50%;transform:translate(-50%,50%);z-index:3}#hrt canvas{position:static;inset:auto}.yan{font-size:14px;color:#cfdcdc;text-shadow:0 1px 5px #000,0 0 2px #000;display:grid;gap:5px}.yan b{color:var(--k);font-size:24px;font-stretch:75%}#sol{position:absolute;left:26px;bottom:226px;width:186px}#sol .ad{font-size:14px;color:var(--s);margin-bottom:6px;display:flex;justify-content:space-between}
+.cub{height:7px;background:#ffffff22;border-radius:2px;overflow:hidden}.cub i{display:block;height:100%;width:100%;background:var(--k);transform-origin:left}
+#sag{position:absolute;right:26px;bottom:26px;text-align:right}#sag .say{font-size:54px;line-height:.9;font-weight:700;font-stretch:75%}#sag .say small{font-size:22px;color:var(--s);font-weight:400}#sag .ad{font-size:14px;color:var(--s);margin-top:4px}
+#ks{display:flex;gap:7px;justify-content:flex-end;margin-bottom:12px}#ks i{width:9px;height:30px;background:#ffffff1f;border-radius:2px;position:relative;overflow:hidden}#ks i:after{content:"";position:absolute;inset:0;background:var(--t);transform:scaleY(var(--g,1));transform-origin:bottom}#ks i.t:after{background:var(--i);transform:none}#ks i.k:after{background:#8fe3a5;transform:none}#ks i.x{opacity:.35}#ks i.x:after{display:none}
+#tel{position:absolute;left:54%;bottom:34px;transform:translateX(-50%);width:min(560px,38vw);text-align:center;font-size:clamp(16px,1.45vw,21px);line-height:1.35;text-shadow:0 1px 10px #000,0 0 3px #000;transition:opacity .35s}#tel b{color:var(--i);font-weight:600}
+#ip{position:absolute;left:50%;top:62%;transform:translateX(-50%);font-size:19px;font-weight:700;text-shadow:0 0 12px #000;text-align:center}#ip .cub{width:170px;margin:9px auto 0}#ip .cub i{background:var(--t)}
+#dev{position:absolute;left:50%;top:19%;transform:translateX(-50%);text-align:center;font-weight:700;font-stretch:75%;font-size:clamp(30px,4.6vw,64px);line-height:1;color:var(--k);text-shadow:0 0 30px #000}#dev svg{display:block;width:74px;height:74px;margin:0 auto 10px}#dev span{display:block;font-size:.36em;font-weight:400;font-stretch:100%;color:var(--i);margin-top:8px}
+#isa{position:absolute;inset:0}#isa div{position:absolute;left:0;top:0;width:34px;height:34px;margin:-17px;border:2px solid var(--t);border-radius:50%;opacity:0}#isa div span{position:absolute;top:36px;left:50%;transform:translateX(-50%);font-size:14px;font-weight:600;text-shadow:0 0 6px #000;white-space:nowrap}
+#bas{position:absolute;left:50%;top:17%;transform:translate(-50%,-50%);text-align:center;transition:opacity .8s}#bas b{display:block;font-size:clamp(40px,7vw,104px);font-stretch:75%;line-height:.9;text-shadow:0 0 40px #000}#bas span{font-size:20px;color:var(--i)}
+#son{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(24px,7vw,110px);background:linear-gradient(80deg,rgba(3,8,12,.8),rgba(3,8,12,.1) 62%,transparent)}#son h2{font-size:clamp(44px,8vw,120px);line-height:.88;font-stretch:75%}#son p{font-size:20px;line-height:1.5;margin:20px 0 28px;color:#d6e0e2;max-width:40ch}
+#dok{display:none}#dok.a{display:block}#cu{position:absolute;left:24px;bottom:96px;width:132px;height:132px;border-radius:50%;border:2px solid #ffffff40;pointer-events:auto}#cu i{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#ffffff55}#du{position:absolute;right:24px;bottom:150px;width:84px;height:84px;border-radius:50%;padding:0;background:#ff6a1fcc;font-size:16px}
+#yuk{background:#04080b;display:grid;place-items:center;font-size:18px;color:var(--s);z-index:5}#ssz{position:absolute;right:22px;top:16px;background:#0006;color:var(--k);font-size:14px;padding:8px 12px;font-weight:400}#ssz:hover{background:#000a}
+@media(max-width:760px){#sol{width:130px;left:16px;bottom:auto;top:62px}#hrt{left:10px;bottom:240px;transform:scale(.62);transform-origin:left bottom}#sag{right:16px;bottom:auto;top:60px}#sag .say{font-size:34px}#ks i{height:18px}#tel{width:88vw;bottom:14px}.tus{display:none}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div class="kat gizli" id="hud">
+ <div id="isa"></div><div class="pus" id="pus"></div>
+ <div id="hrt"><canvas id="rad"></canvas><div class="yan"><canvas id="rzg"></canvas><span id="rg"><b></b> knot rüzgâr</span><span id="hz"><b></b> knot hız</span></div></div><div id="sol"><div class="ad"><span>Gövde</span><span id="gv"></span></div><div class="cub"><i id="gc"></i></div><div class="ad" style="margin:12px 0 6px"><span>Düdük (Boşluk)</span></div><div class="cub"><i id="dc" style="background:var(--i)"></i></div></div>
+ <div id="sag"><div id="ks"></div><div class="say"><span id="ku">0</span><small> / 12</small></div><div class="ad">kurtarılan</div></div>
+ <div id="ip"><span></span><div class="cub"><i></i></div></div>
+ <div id="dev" class="gizli"><svg viewBox="0 0 74 74"><path d="M37 5 63 62 37 49 11 62Z" fill="#ff6a1f"/></svg>DEV DALGA<span>Burnunu oka çevir, gaza bas</span></div>
+ <div id="bas" class="gizli"><b></b><span></span></div>
+ <div id="dok"><div id="cu"><i></i></div><button id="du">Düdük</button></div>
+</div>
+<div class="kat" id="tk"><div id="tel"></div><button id="ssz">Sesi kapat</button></div>
+<div class="kat gizli" id="menu"><h1>Fırtına<br>Kurtarma</h1><p>On iki kişi denizde. Tek tekne sensin. Projektörünü tut, dalgayı oku, hepsini fenere getir.</p><button id="bs">Denize açıl</button>
+ <div class="tus"><span><b>W S</b>gaz, geri</span><span><b>A D</b>dümen</span><span><b>Fare</b>projektör</span><span><b>Boşluk</b>düdük</span><span><b>H</b>büyük harita</span><span><b>P</b>duraklat</span></div></div>
+<div class="kat gizli" id="son"><h2></h2><p></p><button id="tb">Tekrar dene</button></div>
+<div class="kat" id="yuk">Deniz hazırlanıyor</div>
+<script>/*OYUN*/</script></body></html>
